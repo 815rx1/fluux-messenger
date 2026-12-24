@@ -94,9 +94,10 @@ describe('deriveCapabilities', () => {
     expect(deriveCapabilities('desktop', 'macos').canKeepInSystemTray).toBe(false)
   })
 
-  it('offers the calling pilot on the web only', () => {
+  it('offers the calling pilot on the web and on Windows', () => {
     expect(deriveCapabilities('web', 'linux').supportsCallingPilot).toBe(true)
-    for (const os of ['windows', 'macos', 'linux'] as const) expect(deriveCapabilities('desktop', os).supportsCallingPilot).toBe(false)
+    expect(deriveCapabilities('desktop', 'windows').supportsCallingPilot).toBe(true)
+    for (const os of ['macos', 'linux'] as const) expect(deriveCapabilities('desktop', os).supportsCallingPilot).toBe(false)
     expect(deriveCapabilities('mobile', 'ios').supportsCallingPilot).toBe(false)
   })
 

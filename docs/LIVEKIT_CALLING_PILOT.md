@@ -83,9 +83,9 @@ follow-up work only if the trial warrants it.
 
 ## Trying the client
 
-The client side of the first slice is in the code, off by default. Build with
-`VITE_FLUUX_CALLS=1` to include it; ordinary builds do not contain the LiveKit library.
-Phones, Firefox, Safari and the native apps stay off in every build
+The client side of the first slice is in the code, off by default. Build the web or
+Windows app with `VITE_FLUUX_CALLS=1` to include it; ordinary builds do not contain the
+LiveKit library. Phones, Firefox, Safari and the other native apps stay off in every build
 ([`callingPilot.ts`](../apps/fluux/src/calls/callingPilot.ts)).
 
 Call buttons appear in a one-to-one chat once the account's own bare JID advertises a
@@ -98,6 +98,7 @@ exactly one capable session of that contact.
 | --- | --- |
 | Ringing and call state | [`Calls.ts`](../packages/fluux-sdk/src/core/modules/Calls.ts), used through `client.calls` and `useCalls()` |
 | LiveKit media | [`callMedia.ts`](../apps/fluux/src/calls/callMedia.ts); loads the library only after an accept |
+| Windows toast, and closing to the tray | [`windowsCalls.ts`](../apps/fluux/src/calls/windowsCalls.ts) |
 | Buttons and call panel | [`CallButtons.tsx`](../apps/fluux/src/calls/CallButtons.tsx), [`CallLayer.tsx`](../apps/fluux/src/calls/CallLayer.tsx) |
 
 Clients ring each other with an IQ between full JIDs. `action` is `invite`, `accept`,
@@ -136,7 +137,8 @@ Known limits:
 - Unlike the plan above, an open client also rings while its tab is hidden or its
   window is not in front.
 - The XMPP console shows the token as `[redacted]`. When LiveKit is unreachable, though,
-  Chromium prints the failed join URL, with the token, to its own developer console.
+  Chromium prints the failed join URL, with the token, to its own developer console. The
+  Windows app's proxy logs whole stanzas when it runs with `--verbose=xmpp`.
 - The issuer is what enforces the allowlist. A modified client can still ring a contact,
   but it gets no token.
 

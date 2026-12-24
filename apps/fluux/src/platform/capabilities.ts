@@ -322,7 +322,8 @@ export function deriveCapabilities(shell: PlatformShell, os: PlatformOS, osVersi
     nativeUploads: desktop || ios,
     reducesLargePhotos: ios,
     hasMcpBridge: desktop,
-    supportsCallingPilot: web,
+    // The other desktop webviews are untested or have no WebRTC.
+    supportsCallingPilot: web || (desktop && os === 'windows'),
     followsSystemTextSize: ios,
   }
 }

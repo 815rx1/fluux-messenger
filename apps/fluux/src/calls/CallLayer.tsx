@@ -10,6 +10,7 @@ import { useToastStore } from '@/stores/toastStore'
 import { CallMediaController } from './callMedia'
 import { useCallMediaStore, type CallMediaState } from './callMediaStore'
 import { useRingtone } from './useRingtone'
+import { alertIncomingCall, onClosedToTray } from './windowsCalls'
 
 /** Ends worth telling the user about. An ordinary hang-up needs no message. */
 const END_MESSAGES = {
@@ -85,6 +86,9 @@ export function CallLayer() {
     if (blocked) void hangUp()
   }, [blocked, hangUp])
 
+  // In the tray, nothing would show that the microphone is still open.
+  useEffect(() => onClosedToTray(() => void hangUp()), [hangUp])
+
   // Both start with what an earlier sign-in left behind, which is no news.
   const reportedEnd = useRef(lastEnd)
   const { deviceError } = media
@@ -114,6 +118,9 @@ export function CallLayer() {
   const incoming = call?.direction === 'incoming' && call.phase === 'ringing'
   const quiet = !soundEnabled || (incoming && presenceStatus === 'dnd')
   useRingtone(call?.phase === 'ringing' && !quiet ? call.direction : null)
+
+  const alertText = incoming && presenceStatus !== 'dnd' ? t(call.media === 'video' ? 'calls.incomingVideo' : 'calls.incomingVoice') : null
+  useEffect(() => (alertText && peer ? alertIncomingCall(peer, name, alertText) : undefined), [alertText, peer, name])
 
   if (!call) return null
   const video = call.media === 'video'

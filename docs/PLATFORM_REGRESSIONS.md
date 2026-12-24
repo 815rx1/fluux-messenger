@@ -166,7 +166,8 @@ rendering and shared-file fixture tests do not qualify the system WidgetKit host
 
 For a build with `VITE_FLUUX_CALLS=1`, also follow the
 [calling pilot rehearsal](LIVEKIT_CALLING_PILOT.md#first-rehearsal-and-follow-up). Other builds
-must show no call buttons.
+must show no call buttons. In the Windows app, also check the toast for a call that rings
+while Fluux is minimized or in the tray, and that closing the window to the tray ends a call.
 
 Native tests provide lower-level evidence for framing, endpoint resolution,
 transport errors and concurrency. These application scenarios cover the boundary

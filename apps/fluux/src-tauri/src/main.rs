@@ -2489,6 +2489,7 @@ fn main() {
                             let _ = app_handle.save_window_state(StateFlags::SIZE | StateFlags::POSITION | StateFlags::MAXIMIZED | StateFlags::FULLSCREEN);
                             window_hidden_to_tray_for_events.store(true, Ordering::Relaxed);
                             let _ = window.hide();
+                            let _ = window.emit("main-window-closed-to-tray", ());
                         }
                     }
                     WindowEvent::Resized(_) => {

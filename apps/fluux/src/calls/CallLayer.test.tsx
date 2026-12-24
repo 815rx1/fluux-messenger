@@ -6,6 +6,8 @@ const h = vi.hoisted(() => ({
   state: { available: true, call: null, lastEnd: null } as unknown as CallSnapshot,
   actions: { startCall: vi.fn(), acceptCall: vi.fn(), declineCall: vi.fn(), hangUp: vi.fn() },
   enable: vi.fn(async () => true),
+  takeBack: vi.fn(),
+  closeToTray: () => {},
   controller: { destroy: vi.fn(), toggleMute: vi.fn(), toggleCamera: vi.fn() },
   contact: { jid: 'bob@example.com', name: 'Bob', subscription: 'both', presence: 'online' },
   blocked: new Set<string>(),
@@ -26,6 +28,10 @@ vi.mock('@fluux/sdk/react', () => ({
 }))
 vi.mock('./callMedia', () => ({ CallMediaController: vi.fn(function () { return h.controller }) }))
 vi.mock('./useRingtone', () => ({ useRingtone: vi.fn() }))
+vi.mock('./windowsCalls', () => ({
+  alertIncomingCall: vi.fn(() => h.takeBack),
+  onClosedToTray: (callback: () => void) => { h.closeToTray = callback; return () => {} },
+}))
 vi.mock('@/components/Avatar', () => ({ Avatar: () => null }))
 vi.mock('react-i18next', () => {
   const t = (key: string, options?: { name?: string }) => (options?.name ? `${key}:${options.name}` : key)
@@ -40,6 +46,7 @@ import { CallButtons } from './CallButtons'
 import { CallLayer } from './CallLayer'
 import { IDLE_CALL_MEDIA, useCallMediaStore } from './callMediaStore'
 import { useRingtone } from './useRingtone'
+import { alertIncomingCall } from './windowsCalls'
 
 const call = (over: Partial<Call> = {}): Call => ({ id: 'c1', peer: 'bob@example.com', direction: 'incoming', media: 'audio', phase: 'ringing', ...over })
 const show = (change: Partial<CallSnapshot>) => { h.state = { available: true, call: null, lastEnd: null, ...change } }
@@ -144,6 +151,26 @@ describe('CallLayer', () => {
     h.presence = 'online'
     useSettingsStore.setState({ soundEnabled: false })
     expect(ring()).toEqual([null])
+  })
+
+  it('asks for attention while the call rings, but not in Do Not Disturb', () => {
+    show({ call: call() })
+    const { rerender } = render(<CallLayer />)
+    expect(alertIncomingCall).toHaveBeenCalledWith('bob@example.com', 'Bob', 'calls.incomingVoice')
+    show({ call: call({ phase: 'connecting' }) })
+    rerender(<CallLayer />)
+    expect(h.takeBack).toHaveBeenCalledTimes(1)
+    h.presence = 'dnd'
+    show({ call: call() })
+    rerender(<CallLayer />)
+    expect(alertIncomingCall).toHaveBeenCalledTimes(1)
+  })
+
+  it('ends the call when the window is closed to the tray', () => {
+    show({ call: call({ phase: 'active' }) })
+    render(<CallLayer />)
+    h.closeToTray()
+    expect(h.actions.hangUp).toHaveBeenCalledTimes(1)
   })
 
   it('ends the call when the contact is blocked', () => {
