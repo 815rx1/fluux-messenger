@@ -2336,5 +2336,27 @@
         "document": "Dokumentas",
         "archive": "Archyvas",
         "file": "Failas"
+    },
+    "calls": {
+        "voice": "Balso skambutis",
+        "video": "Vaizdo skambutis",
+        "incomingVoice": "Gaunamas balso skambutis",
+        "incomingVideo": "Gaunamas vaizdo skambutis",
+        "calling": "Skambinama…",
+        "notE2ee": "Be ištisinio šifravimo",
+        "accept": "Atsiliepti",
+        "decline": "Atmesti",
+        "hangUp": "Baigti skambutį",
+        "mute": "Išjungti mikrofoną",
+        "unmute": "Įjungti mikrofoną",
+        "cameraOn": "Įjungti kamerą",
+        "cameraOff": "Išjungti kamerą",
+        "declined": "{{name}} atmetė skambutį",
+        "busy": "{{name}} dalyvauja kitame skambutyje",
+        "noAnswer": "{{name}} neatsiliepė",
+        "missed": "Praleistas skambutis: {{name}}",
+        "unavailable": "{{name}} dabar negali priimti skambučių",
+        "failed": "Skambutis nepavyko",
+        "micError": "Nepavyko pasiekti mikrofono"
     }
 }

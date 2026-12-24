@@ -232,6 +232,8 @@ export interface PlatformCapabilities {
   readonly reducesLargePhotos: boolean
   /** The local MCP bridge server can run. */
   readonly hasMcpBridge: boolean
+  /** The internal calling pilot may run here. `callingPilotEnabled` narrows this to desktop Chromium. */
+  readonly supportsCallingPilot: boolean
   /**
    * Text starts from the size the user set for the OS (Dynamic Type on iOS),
    * and the app's own font size scales it.
@@ -320,6 +322,7 @@ export function deriveCapabilities(shell: PlatformShell, os: PlatformOS, osVersi
     nativeUploads: desktop || ios,
     reducesLargePhotos: ios,
     hasMcpBridge: desktop,
+    supportsCallingPilot: web,
     followsSystemTextSize: ios,
   }
 }

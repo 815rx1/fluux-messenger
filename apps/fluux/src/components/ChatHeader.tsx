@@ -10,6 +10,8 @@ import type { ContactIdentity } from '@fluux/sdk'
 import { useSavedCountInConversation } from '@fluux/sdk'
 import { useRosterStore, useContactTime, useLastActivity } from '@fluux/sdk/react'
 import { Avatar } from './Avatar'
+import { CallButtons } from '@/calls/CallButtons'
+import { callingPilotEnabled } from '@/calls/callingPilot'
 import { useWindowDrag, useAnchoredMenu } from '@/hooks'
 import { useContextMenu } from '@/hooks/useContextMenu'
 import { copyToClipboard } from '@/utils/clipboard'
@@ -277,6 +279,8 @@ export function ChatHeader({
             onReviewKeysClick={onReviewKeysClick}
           />
         )}
+
+        {import.meta.env.VITE_FLUUX_CALLS === '1' && !isGroupChat && callingPilotEnabled() && <CallButtons jid={jid} />}
 
         {/* Search in conversation — inline copy (collapses on narrow widths) */}
         {onSearchInConversation && (

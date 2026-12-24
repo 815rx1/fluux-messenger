@@ -157,7 +157,8 @@ export function useFocusZones(refs: FocusZoneRefs, enabled: boolean = true) {
       const membersStops = isDockedMembersToggle(membersToggle)
         ? [membersToggle, conversation?.querySelector<HTMLElement>('[data-room-members-close]')].filter(isConversationStopVisible)
         : []
-      if (conversationStops.length || membersStops.length) {
+      const callPanel = document.querySelector<HTMLElement>('[data-call-panel]')
+      if (conversationStops.length || membersStops.length || callPanel) {
         const stops = ZONE_ORDER.flatMap(zone => {
           const element = refsRef.current[zone]?.current
           if (!element) return []
@@ -169,6 +170,7 @@ export function useFocusZones(refs: FocusZoneRefs, enabled: boolean = true) {
             ...conversationStops.filter(stop => stop.hasAttribute('data-date-pill')),
           ]
         })
+        if (callPanel) stops.push(callPanel)
         const current = stops.includes(activeElement) ? activeElement : currentZone ? refsRef.current[currentZone]?.current : null
         const index = current ? stops.findIndex(stop => stop === current) : e.shiftKey ? 0 : -1
         e.preventDefault()

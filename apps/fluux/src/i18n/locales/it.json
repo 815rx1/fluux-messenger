@@ -2333,5 +2333,27 @@
         "document": "Documento",
         "archive": "Archivio",
         "file": "File"
+    },
+    "calls": {
+        "voice": "Chiamata vocale",
+        "video": "Videochiamata",
+        "incomingVoice": "Chiamata vocale in arrivo",
+        "incomingVideo": "Videochiamata in arrivo",
+        "calling": "Chiamata in corso…",
+        "notE2ee": "Senza crittografia end-to-end",
+        "accept": "Accetta",
+        "decline": "Rifiuta",
+        "hangUp": "Riaggancia",
+        "mute": "Disattiva microfono",
+        "unmute": "Riattiva microfono",
+        "cameraOn": "Attiva fotocamera",
+        "cameraOff": "Disattiva fotocamera",
+        "declined": "{{name}} ha rifiutato la chiamata",
+        "busy": "{{name}} è in un’altra chiamata",
+        "noAnswer": "{{name}} non ha risposto",
+        "missed": "Chiamata persa da {{name}}",
+        "unavailable": "{{name}} non può ricevere chiamate in questo momento",
+        "failed": "Chiamata non riuscita",
+        "micError": "Impossibile accedere al microfono"
     }
 }

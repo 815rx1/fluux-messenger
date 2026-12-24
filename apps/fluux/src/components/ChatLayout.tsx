@@ -28,6 +28,8 @@ import { CommandPalette } from './CommandPalette'
 import { AppBar } from './AppBar'
 import { platform } from '@/platform'
 import { ToastContainer } from './ToastContainer'
+import { CallLayer } from '@/calls/CallLayer'
+import { callingPilotEnabled } from '@/calls/callingPilot'
 import { CreateRoomModal } from './CreateRoomModal'
 import { BrowseRoomsModal } from './BrowseRoomsModal'
 import { BrandMark } from './brand/BrandMark'
@@ -1475,6 +1477,8 @@ function ChatLayoutContent() {
 
       {/* Toast Notifications */}
       <ToastContainer />
+      {/* The literal check drops calls and the LiveKit client from ordinary builds. */}
+      {import.meta.env.VITE_FLUUX_CALLS === '1' && callingPilotEnabled() && <CallLayer />}
     </div>
   )
 }

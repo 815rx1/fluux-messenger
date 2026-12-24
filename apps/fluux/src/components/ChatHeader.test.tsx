@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act, within, waitFor } from '@testing-library/react'
 import { ChatHeader } from './ChatHeader'
 import { savedStore, type Contact } from '@fluux/sdk'
@@ -45,6 +45,8 @@ vi.mock('@fluux/sdk/react', () => ({
     selector({ status: 'online' }),
   useContactTime: () => null, useLastActivity: vi.fn(),
 }))
+
+vi.mock('@/calls/CallButtons', () => ({ CallButtons: ({ jid }: { jid: string }) => <div data-testid="call-buttons">{jid}</div> }))
 
 // Mock Avatar component
 vi.mock('./Avatar', () => ({
@@ -772,5 +774,23 @@ describe('ChatHeader', () => {
       renderHeader()
       expect(openMenu().queryByText(/saved\.title/)).toBeNull()
     })
+  })
+})
+
+describe('ChatHeader calls', () => {
+  beforeEach(() => { vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0) Chrome/159.0.0.0') })
+  afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks() })
+  const calls = (type: 'chat' | 'groupchat') => {
+    const view = render(<ChatHeader name="Alice" type={type} jid="alice@example.com" />)
+    const shown = screen.queryByTestId('call-buttons')?.textContent ?? null
+    view.unmount()
+    return shown
+  }
+
+  it('offers calls in one-to-one chats of a pilot build only', () => {
+    expect(calls('chat')).toBeNull()
+    vi.stubEnv('VITE_FLUUX_CALLS', '1')
+    expect(calls('chat')).toBe('alice@example.com')
+    expect(calls('groupchat')).toBeNull()
   })
 })

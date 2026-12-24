@@ -652,6 +652,23 @@ vi.mock('./CreateRoomModal', () => ({
   ),
 }))
 
+vi.mock('@/calls/CallLayer', () => ({ CallLayer: () => <div data-testid="call-layer" /> }))
+
+describe('ChatLayout - calls', () => {
+  beforeEach(() => { vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0) Chrome/159.0.0.0') })
+  afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks() })
+
+  it('mounts the call layer once, above every view, in a pilot build only', () => {
+    setMockState({})
+    const { unmount } = render(<ChatLayoutWithRouter initialRoute="/messages" />)
+    expect(screen.queryByTestId('call-layer')).toBeNull()
+    unmount()
+    vi.stubEnv('VITE_FLUUX_CALLS', '1')
+    render(<ChatLayoutWithRouter initialRoute="/rooms" />)
+    expect(screen.getAllByTestId('call-layer')).toHaveLength(1)
+  })
+})
+
 describe('ChatLayout - Tab Memory', () => {
   beforeEach(() => {
     vi.clearAllMocks()

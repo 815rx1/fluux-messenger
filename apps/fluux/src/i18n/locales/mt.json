@@ -2342,5 +2342,27 @@
         "document": "Dokument",
         "archive": "Arkivju",
         "file": "Fajl"
+    },
+    "calls": {
+        "voice": "Sejħa bil-vuċi",
+        "video": "Sejħa bil-vidjo",
+        "incomingVoice": "Sejħa bil-vuċi dieħla",
+        "incomingVideo": "Sejħa bil-vidjo dieħla",
+        "calling": "Qed iċempel…",
+        "notE2ee": "Mhux kriptata minn tarf sa tarf",
+        "accept": "Aċċetta",
+        "decline": "Irrifjuta",
+        "hangUp": "Temm is-sejħa",
+        "mute": "Itfi l-mikrofonu",
+        "unmute": "Ixgħel il-mikrofonu",
+        "cameraOn": "Ixgħel il-kamera",
+        "cameraOff": "Itfi l-kamera",
+        "declined": "Is-sejħa ġiet irrifjutata minn {{name}}",
+        "busy": "{{name}} f’sejħa oħra",
+        "noAnswer": "L-ebda risposta mingħand {{name}}",
+        "missed": "Sejħa mitlufa mingħand {{name}}",
+        "unavailable": "Bħalissa ma tistax iċċempel lil {{name}}",
+        "failed": "Is-sejħa falliet",
+        "micError": "Ma setax isir aċċess għall-mikrofonu"
     }
 }

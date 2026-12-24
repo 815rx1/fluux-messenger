@@ -2332,5 +2332,27 @@
         "document": "Dokument",
         "archive": "Arhiva",
         "file": "Datoteka"
+    },
+    "calls": {
+        "voice": "Glasovni poziv",
+        "video": "Videopoziv",
+        "incomingVoice": "Dolazni glasovni poziv",
+        "incomingVideo": "Dolazni videopoziv",
+        "calling": "Pozivanje…",
+        "notE2ee": "Nije šifrirano s kraja na kraj",
+        "accept": "Prihvati",
+        "decline": "Odbij",
+        "hangUp": "Prekini poziv",
+        "mute": "Isključi mikrofon",
+        "unmute": "Uključi mikrofon",
+        "cameraOn": "Uključi kameru",
+        "cameraOff": "Isključi kameru",
+        "declined": "{{name}} odbija poziv",
+        "busy": "{{name}} je u drugom pozivu",
+        "noAnswer": "{{name}} se ne javlja",
+        "missed": "Propušteni poziv: {{name}}",
+        "unavailable": "{{name}} trenutačno ne može primati pozive",
+        "failed": "Poziv nije uspio",
+        "micError": "Nije moguće pristupiti mikrofonu"
     }
 }

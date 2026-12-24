@@ -2328,5 +2328,27 @@
         "document": "Dokument",
         "archive": "Arkiv",
         "file": "Fil"
+    },
+    "calls": {
+        "voice": "Taleanrop",
+        "video": "Videoanrop",
+        "incomingVoice": "Innkommende taleanrop",
+        "incomingVideo": "Innkommende videoanrop",
+        "calling": "Ringer…",
+        "notE2ee": "Ikke ende-til-ende-kryptert",
+        "accept": "Svar",
+        "decline": "Avvis",
+        "hangUp": "Legg på",
+        "mute": "Slå av mikrofonen",
+        "unmute": "Slå på mikrofonen",
+        "cameraOn": "Slå på kameraet",
+        "cameraOff": "Slå av kameraet",
+        "declined": "{{name}} avviste anropet",
+        "busy": "{{name}} er opptatt i et annet anrop",
+        "noAnswer": "{{name}} svarte ikke",
+        "missed": "Tapt anrop fra {{name}}",
+        "unavailable": "{{name}} kan ikke ta imot anrop akkurat nå",
+        "failed": "Anropet mislyktes",
+        "micError": "Kunne ikke få tilgang til mikrofonen"
     }
 }

@@ -2332,5 +2332,27 @@
         "document": "Document",
         "archive": "Arxiu",
         "file": "Fitxer"
+    },
+    "calls": {
+        "voice": "Trucada de veu",
+        "video": "Videotrucada",
+        "incomingVoice": "Trucada de veu entrant",
+        "incomingVideo": "Videotrucada entrant",
+        "calling": "S’està trucant…",
+        "notE2ee": "Sense xifratge d’extrem a extrem",
+        "accept": "Accepta",
+        "decline": "Rebutja",
+        "hangUp": "Penja",
+        "mute": "Silencia el micròfon",
+        "unmute": "Activa el micròfon",
+        "cameraOn": "Activa la càmera",
+        "cameraOff": "Desactiva la càmera",
+        "declined": "{{name}} ha rebutjat la trucada",
+        "busy": "{{name}} és en una altra trucada",
+        "noAnswer": "{{name}} no ha respost",
+        "missed": "Trucada perduda de {{name}}",
+        "unavailable": "{{name}} no pot rebre trucades ara mateix",
+        "failed": "La trucada ha fallat",
+        "micError": "No s’ha pogut accedir al micròfon"
     }
 }

@@ -2332,5 +2332,27 @@
         "document": "Documento",
         "archive": "Archivo empaquetado",
         "file": "Archivo"
+    },
+    "calls": {
+        "voice": "Llamada de voz",
+        "video": "Videollamada",
+        "incomingVoice": "Llamada de voz entrante",
+        "incomingVideo": "Videollamada entrante",
+        "calling": "Llamando…",
+        "notE2ee": "Sin cifrado de extremo a extremo",
+        "accept": "Aceptar",
+        "decline": "Rechazar",
+        "hangUp": "Colgar",
+        "mute": "Silenciar el micrófono",
+        "unmute": "Activar el micrófono",
+        "cameraOn": "Activar la cámara",
+        "cameraOff": "Desactivar la cámara",
+        "declined": "{{name}} rechazó la llamada",
+        "busy": "{{name}} está en otra llamada",
+        "noAnswer": "{{name}} no respondió",
+        "missed": "Llamada perdida de {{name}}",
+        "unavailable": "{{name}} no puede recibir llamadas ahora",
+        "failed": "La llamada ha fallado",
+        "micError": "No se pudo acceder al micrófono"
     }
 }

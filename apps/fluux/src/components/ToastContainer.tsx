@@ -26,16 +26,18 @@ interface StackBox {
 
 /**
  * Where the notice stack goes: just under the main pane's header (and the
- * find-in-conversation bar when open), and no taller than the space above the
+ * find-in-conversation bar or a call when open), and no taller than the space above the
  * composer, so notices never cover what is being typed. The stack scrolls when
  * its notices do not fit. Both are null when no pane header / composer is on
  * screen (settings, empty state), which falls back to a fixed top offset.
  */
 function measureStack(find: Element | null): StackBox {
   const header = document.querySelector('main header')
-  if (!header) return { top: null, maxHeight: null }
-  let bottom = header.getBoundingClientRect().bottom
+  const call = document.querySelector('[data-call-panel]')
+  if (!header && !call) return { top: null, maxHeight: null }
+  let bottom = header?.getBoundingClientRect().bottom ?? 0
   if (find) bottom = Math.max(bottom, find.getBoundingClientRect().bottom + 8)
+  if (call) bottom = Math.max(bottom, call.getBoundingClientRect().bottom)
   // Follow the visible area when a mobile keyboard moves the visual viewport.
   const vv = window.visualViewport
   const top = Math.max(bottom + GAP_PX, (vv?.offsetTop ?? 0) + GAP_PX)

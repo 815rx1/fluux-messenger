@@ -2328,5 +2328,27 @@
         "document": "Dokument",
         "archive": "Arkiv",
         "file": "Fil"
+    },
+    "calls": {
+        "voice": "Taleopkald",
+        "video": "Videoopkald",
+        "incomingVoice": "Indgående taleopkald",
+        "incomingVideo": "Indgående videoopkald",
+        "calling": "Ringer op…",
+        "notE2ee": "Ikke end-to-end-krypteret",
+        "accept": "Besvar",
+        "decline": "Afvis",
+        "hangUp": "Læg på",
+        "mute": "Slå mikrofonen fra",
+        "unmute": "Slå mikrofonen til",
+        "cameraOn": "Slå kameraet til",
+        "cameraOff": "Slå kameraet fra",
+        "declined": "{{name}} afviste opkaldet",
+        "busy": "{{name}} er i et andet opkald",
+        "noAnswer": "{{name}} svarede ikke",
+        "missed": "Ubesvaret opkald fra {{name}}",
+        "unavailable": "{{name}} kan ikke tage imod opkald lige nu",
+        "failed": "Opkaldet mislykkedes",
+        "micError": "Kunne ikke få adgang til mikrofonen"
     }
 }

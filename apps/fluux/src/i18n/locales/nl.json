@@ -2328,5 +2328,27 @@
         "document": "Document",
         "archive": "Archief",
         "file": "Bestand"
+    },
+    "calls": {
+        "voice": "Spraakoproep",
+        "video": "Video-oproep",
+        "incomingVoice": "Inkomende spraakoproep",
+        "incomingVideo": "Inkomende video-oproep",
+        "calling": "Bellen…",
+        "notE2ee": "Niet end-to-end versleuteld",
+        "accept": "Aannemen",
+        "decline": "Weigeren",
+        "hangUp": "Ophangen",
+        "mute": "Microfoon dempen",
+        "unmute": "Microfoon inschakelen",
+        "cameraOn": "Camera inschakelen",
+        "cameraOff": "Camera uitschakelen",
+        "declined": "{{name}} heeft de oproep geweigerd",
+        "busy": "{{name}} is al in gesprek",
+        "noAnswer": "{{name}} nam niet op",
+        "missed": "Gemiste oproep van {{name}}",
+        "unavailable": "{{name}} kan nu geen oproepen aannemen",
+        "failed": "De oproep is mislukt",
+        "micError": "Kon geen toegang krijgen tot de microfoon"
     }
 }

@@ -403,7 +403,10 @@ export class Roster extends BaseModule {
   }
 
   private runtimeCapsFeatures(): string[] {
-    return this.deps.getE2EEManager?.()?.getDiscoFeatures() ?? []
+    return [
+      ...(this.deps.getE2EEManager?.()?.getDiscoFeatures() ?? []),
+      ...(this.deps.getRuntimeFeatures?.() ?? []),
+    ]
   }
 
   async sendPresenceProbes(): Promise<void> {

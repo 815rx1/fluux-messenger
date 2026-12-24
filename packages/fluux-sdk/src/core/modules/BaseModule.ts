@@ -116,6 +116,12 @@ export interface ModuleDependencies {
    * Wired by XMPPClient to the Connection module; used by Profile.changePassword.
    */
   adoptChangedPassword?: (accountJid: string, password: string) => void
+  /** Disco features that depend on runtime state, outside E2EE plugins. */
+  getRuntimeFeatures?: () => readonly string[]
+  /** Re-broadcast presence after {@link getRuntimeFeatures} changed. */
+  announceCapsChange?: () => void
+  /** Answer an incoming call IQ. Used by Connection, which owns the IQ handlers. */
+  handleCallRequest?: (stanza: Element) => true | Element
 }
 
 /**

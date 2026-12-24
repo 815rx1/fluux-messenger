@@ -2328,5 +2328,27 @@
         "document": "Dokument",
         "archive": "Arkiv",
         "file": "Fil"
+    },
+    "calls": {
+        "voice": "Röstsamtal",
+        "video": "Videosamtal",
+        "incomingVoice": "Inkommande röstsamtal",
+        "incomingVideo": "Inkommande videosamtal",
+        "calling": "Ringer…",
+        "notE2ee": "Inte end-to-end-krypterat",
+        "accept": "Svara",
+        "decline": "Avvisa",
+        "hangUp": "Lägg på",
+        "mute": "Stäng av mikrofonen",
+        "unmute": "Slå på mikrofonen",
+        "cameraOn": "Slå på kameran",
+        "cameraOff": "Stäng av kameran",
+        "declined": "{{name}} avvisade samtalet",
+        "busy": "{{name}} är i ett annat samtal",
+        "noAnswer": "{{name}} svarade inte",
+        "missed": "Missat samtal från {{name}}",
+        "unavailable": "{{name}} kan inte ta emot samtal just nu",
+        "failed": "Samtalet misslyckades",
+        "micError": "Kunde inte komma åt mikrofonen"
     }
 }

@@ -2331,5 +2331,27 @@
         "document": "Dokument",
         "archive": "Archiv",
         "file": "Datei"
+    },
+    "calls": {
+        "voice": "Sprachanruf",
+        "video": "Videoanruf",
+        "incomingVoice": "Eingehender Sprachanruf",
+        "incomingVideo": "Eingehender Videoanruf",
+        "calling": "Wird angerufen…",
+        "notE2ee": "Nicht Ende-zu-Ende-verschlüsselt",
+        "accept": "Annehmen",
+        "decline": "Ablehnen",
+        "hangUp": "Auflegen",
+        "mute": "Mikrofon stummschalten",
+        "unmute": "Stummschaltung aufheben",
+        "cameraOn": "Kamera einschalten",
+        "cameraOff": "Kamera ausschalten",
+        "declined": "{{name}} hat den Anruf abgelehnt",
+        "busy": "{{name}} telefoniert gerade",
+        "noAnswer": "{{name}} hat den Anruf nicht angenommen",
+        "missed": "Verpasster Anruf von {{name}}",
+        "unavailable": "{{name}} kann gerade keine Anrufe annehmen",
+        "failed": "Der Anruf ist fehlgeschlagen",
+        "micError": "Zugriff auf das Mikrofon nicht möglich"
     }
 }

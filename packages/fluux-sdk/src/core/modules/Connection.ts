@@ -8,7 +8,8 @@ import type { ClientState, ConnectOptions, ConnectionMethod, SystemState } from 
 import { getBareJid, getDomain, getLocalPart, getResource } from '../jid'
 import { scramRefusalOf, ScramServerVerificationError } from '../scramServerSignature'
 import { getClientIdentity, getClientFeatures } from '../caps'
-import { NS_DISCO_INFO, NS_PING, NS_TIME } from '../namespaces'
+import { NS_CALLS, NS_DISCO_INFO, NS_PING, NS_TIME } from '../namespaces'
+import { redactCallCredentials } from './Calls'
 import { logDebug, logInfo, logWarn, logError as logErr } from '../logger'
 import {
   type SmPatchState,
@@ -2740,7 +2741,7 @@ export class Connection extends BaseModule {
     // Log all incoming/outgoing XML to console store
     this.xmpp.on('element', (element: Element) => {
       this.lastIncomingTimestamp = Date.now()
-      this.stores?.console.addPacket('incoming', element.toString())
+      this.stores?.console.addPacket('incoming', redactCallCredentials(element.toString()))
     })
     this.xmpp.on('send', (element: Element) => {
       this.lastOutgoingTimestamp = Date.now()
@@ -2764,7 +2765,10 @@ export class Connection extends BaseModule {
           name: clientIdentity.name,
         })
 
-        const runtimeFeatures = this.deps.getE2EEManager?.()?.getDiscoFeatures() ?? []
+        const runtimeFeatures = [
+          ...(this.deps.getE2EEManager?.()?.getDiscoFeatures() ?? []),
+          ...(this.deps.getRuntimeFeatures?.() ?? []),
+        ]
         const features = getClientFeatures(runtimeFeatures).map(f => xml('feature', { var: f }))
 
         // Get node attribute from incoming query (caps verification request)
@@ -2778,6 +2782,11 @@ export class Connection extends BaseModule {
 
         return xml('query', queryAttrs, identity, ...features)
       })
+
+      // Call signaling (type="set"). Answered here rather than by the stanza router,
+      // because iq-callee replies service-unavailable to a request it has no handler for.
+      iqCallee.set(NS_CALLS, 'call', (context: { stanza?: Element }) =>
+        context.stanza && this.deps.handleCallRequest?.(context.stanza))
 
       // Ping queries (type="get") - XEP-0199
       iqCallee.get(NS_PING, 'ping', () => {

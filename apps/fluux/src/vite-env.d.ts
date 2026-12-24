@@ -8,6 +8,8 @@ declare const __FLUUX_ANOMALY__: boolean
 
 // Environment variables (VITE_* prefix)
 interface ImportMetaEnv {
+  /** '1' builds the internal LiveKit calling pilot in. Off by default. */
+  readonly VITE_FLUUX_CALLS?: string
   readonly VITE_SHOW_LOGO?: string
   /** Selects the app-icon treatment: 'plain' glass bubble or 'hollow' outline (default). */
   readonly VITE_FLUUX_ICON_STYLE?: 'plain' | 'hollow' | string

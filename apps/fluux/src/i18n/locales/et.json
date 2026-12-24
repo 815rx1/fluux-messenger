@@ -2330,5 +2330,27 @@
         "document": "Dokument",
         "archive": "Arhiiv",
         "file": "Fail"
+    },
+    "calls": {
+        "voice": "Häälkõne",
+        "video": "Videokõne",
+        "incomingVoice": "Sissetulev häälkõne",
+        "incomingVideo": "Sissetulev videokõne",
+        "calling": "Helistamine…",
+        "notE2ee": "Pole otspunktkrüpteeritud",
+        "accept": "Vasta",
+        "decline": "Keeldu",
+        "hangUp": "Lõpeta kõne",
+        "mute": "Vaigista mikrofon",
+        "unmute": "Lülita mikrofon sisse",
+        "cameraOn": "Lülita kaamera sisse",
+        "cameraOff": "Lülita kaamera välja",
+        "declined": "{{name}} keeldus kõnest",
+        "busy": "{{name}} on teises kõnes",
+        "noAnswer": "{{name}} ei vastanud",
+        "missed": "Vastamata kõne: {{name}}",
+        "unavailable": "{{name}} ei saa praegu kõnesid vastu võtta",
+        "failed": "Kõne ebaõnnestus",
+        "micError": "Mikrofonile ligipääs ebaõnnestus"
     }
 }

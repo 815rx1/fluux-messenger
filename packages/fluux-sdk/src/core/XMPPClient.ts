@@ -125,6 +125,7 @@ import type { SmResumptionState } from './types/connection'
 import { resolveSmRequestSeconds } from './modules/smResumptionPolicy'
 import { PubSub } from './modules/PubSub'
 import { Blocking } from './modules/Blocking'
+import { Calls } from './modules/Calls'
 import { Ignore } from './modules/Ignore'
 import { ConversationSync } from './modules/ConversationSync'
 import { SavedMessages } from './modules/SavedMessages'
@@ -359,6 +360,14 @@ export class XMPPClient {
    * Handles blocklist management for blocking/unblocking JIDs.
    */
   public blocking!: Blocking
+
+  /**
+   * One-to-one call signaling (internal LiveKit pilot).
+   * Off until `calls.enable()` finds that the server issues tokens to this account.
+   *
+   * @internal
+   */
+  public calls!: Calls
 
   /**
    * Ignore module.
@@ -806,6 +815,9 @@ export class XMPPClient {
       shouldAutoReconnect: this.shouldAutoReconnect,
       retryUnloadedChatAccount,
       adoptChangedPassword: (accountJid: string, password: string) => this.connection.adoptChangedPassword(accountJid, password),
+      getRuntimeFeatures: () => this.calls?.getDiscoFeatures() ?? [],
+      announceCapsChange: () => { void this.announceCapsChange() },
+      handleCallRequest: (stanza: Element) => this.calls.handleRequest(stanza),
     }
 
     this.connection = new Connection(moduleDeps, this.storageWrites)
@@ -826,6 +838,7 @@ export class XMPPClient {
     this.profile = new Profile(moduleDeps)
     this.server = new Discovery(moduleDeps)
     this.blocking = new Blocking(moduleDeps)
+    this.calls = new Calls(moduleDeps)
     this.ignore = new Ignore(moduleDeps)
     const conversationSync = new ConversationSync(moduleDeps)
     const mds = new Mds(moduleDeps)
@@ -890,6 +903,7 @@ export class XMPPClient {
     // arrival. ensureE2EEManager rebuilds it if the next session is for
     // another identity.
     this.connection.setSessionEndedHandler(() => {
+      this.calls.sessionLost()
       void this.roomReadMarkers.invalidateSession()
       void this.tearDownE2EEManager()
     })
@@ -900,6 +914,8 @@ export class XMPPClient {
     // refreshed may be out of date. A manager for another account is left
     // alone; ensureE2EEManager replaces it.
     this.connection.setSessionStartedHandler((isResumption) => {
+      // The peer addresses this exact session; a new one cannot continue its call.
+      if (!isResumption) this.calls.sessionLost()
       void this.roomReadMarkers.invalidateSession()
       const manager = this.e2ee
       if (!manager || !this.currentJid || manager.getAccountJid() !== getBareJid(this.currentJid)) return
@@ -1353,6 +1369,8 @@ export class XMPPClient {
    * ```
    */
   async disconnect(options: { invalidateFastToken?: boolean } = {}): Promise<void> {
+    // Tell the other side while the session can still send.
+    void this.calls.hangUp()
     const accountJid = this.currentJid ? getBareJid(this.currentJid) : null
     this.currentJid = null
     this.snapshotRefresh = undefined

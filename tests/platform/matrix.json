@@ -175,6 +175,7 @@
       "capabilities": [
         "keyNeedsSessionPassphrase",
         "needsTabCoordination",
+        "supportsCallingPilot",
         "usesWebPush"
       ]
     },
@@ -186,6 +187,7 @@
       "capabilities": [
         "keyNeedsSessionPassphrase",
         "needsTabCoordination",
+        "supportsCallingPilot",
         "usesWebPush"
       ]
     },
@@ -197,6 +199,7 @@
       "capabilities": [
         "keyNeedsSessionPassphrase",
         "needsTabCoordination",
+        "supportsCallingPilot",
         "usesWebPush"
       ]
     },
@@ -208,6 +211,7 @@
       "capabilities": [
         "keyNeedsSessionPassphrase",
         "needsTabCoordination",
+        "supportsCallingPilot",
         "usesWebPush"
       ]
     },
@@ -219,6 +223,7 @@
       "capabilities": [
         "keyNeedsSessionPassphrase",
         "needsTabCoordination",
+        "supportsCallingPilot",
         "usesWebPush"
       ]
     }
@@ -232,7 +237,8 @@
       "suspendedInBackground",
       "finishesWorkInBackground",
       "hasStableInstallIdentity",
-      "needsTabCoordination"
+      "needsTabCoordination",
+      "supportsCallingPilot"
     ],
     "secrets": [
       "nativeKeychain",

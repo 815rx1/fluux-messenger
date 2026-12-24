@@ -62,6 +62,17 @@ describe('ToastContainer', () => {
     expect(stack.className).toContain('top-')
   })
 
+  it('starts below a call, on every page', () => {
+    const call = document.createElement('section')
+    call.toggleAttribute('data-call-panel')
+    call.getBoundingClientRect = () => ({ bottom: 240 }) as DOMRect
+    document.body.append(call)
+    useToastStore.getState().addToast('success', 'Below', 0)
+    render(<ToastContainer />)
+    expect((document.querySelector('[data-toast-stack]') as HTMLElement).style.top).toBe('252px')
+    call.remove()
+  })
+
   // FLM-228: with little room above the composer the stack shrinks, never overlapping it.
   describe('room above the composer', () => {
     const at = (bottomOrTop: number, key: 'bottom' | 'top') =>

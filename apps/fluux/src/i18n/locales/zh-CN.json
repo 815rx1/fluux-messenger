@@ -2328,5 +2328,27 @@
         "document": "文档",
         "archive": "归档文件",
         "file": "文件"
+    },
+    "calls": {
+        "voice": "语音通话",
+        "video": "视频通话",
+        "incomingVoice": "语音来电",
+        "incomingVideo": "视频来电",
+        "calling": "正在呼叫…",
+        "notE2ee": "未使用端到端加密",
+        "accept": "接听",
+        "decline": "拒绝",
+        "hangUp": "挂断",
+        "mute": "麦克风静音",
+        "unmute": "取消静音",
+        "cameraOn": "打开摄像头",
+        "cameraOff": "关闭摄像头",
+        "declined": "{{name}} 拒绝了通话",
+        "busy": "{{name}} 正在通话中",
+        "noAnswer": "{{name}} 未接听",
+        "missed": "来自 {{name}} 的未接来电",
+        "unavailable": "{{name}} 目前无法接听来电",
+        "failed": "通话失败",
+        "micError": "无法访问麦克风"
     }
 }

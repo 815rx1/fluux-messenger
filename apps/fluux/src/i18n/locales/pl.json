@@ -2338,5 +2338,27 @@
         "document": "Dokument",
         "archive": "Archiwum",
         "file": "Plik"
+    },
+    "calls": {
+        "voice": "Połączenie głosowe",
+        "video": "Połączenie wideo",
+        "incomingVoice": "Przychodzące połączenie głosowe",
+        "incomingVideo": "Przychodzące połączenie wideo",
+        "calling": "Dzwonienie…",
+        "notE2ee": "Bez szyfrowania end-to-end",
+        "accept": "Odbierz",
+        "decline": "Odrzuć",
+        "hangUp": "Rozłącz",
+        "mute": "Wycisz mikrofon",
+        "unmute": "Wyłącz wyciszenie",
+        "cameraOn": "Włącz kamerę",
+        "cameraOff": "Wyłącz kamerę",
+        "declined": "{{name}} odrzuca połączenie",
+        "busy": "{{name}} prowadzi inną rozmowę",
+        "noAnswer": "{{name}} nie odbiera",
+        "missed": "Nieodebrane połączenie: {{name}}",
+        "unavailable": "{{name}} nie może teraz odbierać połączeń",
+        "failed": "Połączenie z rozmówcą nie powiodło się",
+        "micError": "Nie można uzyskać dostępu do mikrofonu"
     }
 }

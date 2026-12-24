@@ -81,6 +81,65 @@ follow-up work only if the trial warrants it.
   Tell testers the server can access the call: transport is encrypted, but the pilot
   is not end-to-end encrypted. Use non-sensitive content and retain no audio or video.
 
+## Trying the client
+
+The client side of the first slice is in the code, off by default. Build with
+`VITE_FLUUX_CALLS=1` to include it; ordinary builds do not contain the LiveKit library.
+Phones, Firefox, Safari and the native apps stay off in every build
+([`callingPilot.ts`](../apps/fluux/src/calls/callingPilot.ts)).
+
+Call buttons appear in a one-to-one chat once the account's own bare JID advertises a
+token issuer (`urn:xmpp:fluux:call-credentials:0`) in `disco#info`. The issuer advertises it
+only to accounts on its allowlist; this is how a client knows that it may call. The contact
+must be on the same server, have a mutual subscription and not be blocked. A call needs
+exactly one capable session of that contact.
+
+| Part | Where |
+| --- | --- |
+| Ringing and call state | [`Calls.ts`](../packages/fluux-sdk/src/core/modules/Calls.ts), used through `client.calls` and `useCalls()` |
+| LiveKit media | [`callMedia.ts`](../apps/fluux/src/calls/callMedia.ts); loads the library only after an accept |
+| Buttons and call panel | [`CallButtons.tsx`](../apps/fluux/src/calls/CallButtons.tsx), [`CallLayer.tsx`](../apps/fluux/src/calls/CallLayer.tsx) |
+
+Clients ring each other with an IQ between full JIDs. `action` is `invite`, `accept`,
+`decline`, `cancel` or `end`; only `invite` carries `media`, which is `audio` or `video`.
+The call ID has 16 to 64 letters, digits, `-` or `_`:
+
+```xml
+<iq type='set' to='bob@example.org/web' id='1'>
+  <call xmlns='urn:xmpp:fluux:calls:0' id='opaque-call-id-0001' action='invite' media='video'/>
+</iq>
+```
+
+A busy client refuses the invite with `resource-constraint`. Strangers and blocked
+contacts get `service-unavailable`, the answer of a client without calls.
+
+After an accept, each client asks its own account for its own credential:
+
+```xml
+<iq type='set' to='alice@example.org' id='2'>
+  <request xmlns='urn:xmpp:fluux:call-credentials:0'
+           id='opaque-call-id-0001' with='bob@example.org' media='video'/>
+</iq>
+<iq type='result' from='alice@example.org' id='2'>
+  <credentials xmlns='urn:xmpp:fluux:call-credentials:0'
+               id='opaque-call-id-0001' url='wss://livekit.example.org'>
+    <token>...</token>
+  </credentials>
+</iq>
+```
+
+The reply repeats the call ID. `url` must start with `wss://`; only `localhost` and
+`127.0.0.1` may use `ws://`. Any error reply ends the call.
+
+Known limits:
+
+- Unlike the plan above, an open client also rings while its tab is hidden or its
+  window is not in front.
+- The XMPP console shows the token as `[redacted]`. When LiveKit is unreachable, though,
+  Chromium prints the failed join URL, with the token, to its own developer console.
+- The issuer is what enforces the allowlist. A modified client can still ring a contact,
+  but it gets no token.
+
 ## First rehearsal and follow-up
 
 1. Set up the isolated LiveKit instance, the issuer and the two disposable accounts.

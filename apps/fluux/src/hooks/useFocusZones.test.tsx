@@ -401,3 +401,30 @@ describe('useFocusZones account row', () => {
     cleanupMockRefs(refs)
   })
 })
+
+describe('useFocusZones call panel', () => {
+  it('reaches a call after the last area, also where the page has no other area', () => {
+    const refs = createMockRefs()
+    const call = document.createElement('section')
+    call.tabIndex = -1
+    call.toggleAttribute('data-call-panel')
+    document.body.appendChild(call)
+    const { unmount } = renderHook(() => useFocusZones(refs))
+    const tab = () => act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' })) })
+
+    refs.composer.current?.focus()
+    tab()
+    expect(document.activeElement).toBe(call)
+    tab()
+    expect(document.activeElement).toBe(refs.sidebarList.current)
+    unmount()
+
+    renderHook(() => useFocusZones({ sidebarList: { current: null }, mainContent: { current: null }, composer: { current: null } }))
+    refs.sidebarList.current?.blur()
+    tab()
+    expect(document.activeElement).toBe(call)
+
+    call.remove()
+    cleanupMockRefs(refs)
+  })
+})

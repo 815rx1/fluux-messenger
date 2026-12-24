@@ -2338,5 +2338,27 @@
         "document": "Dokument",
         "archive": "Archiv",
         "file": "Soubor"
+    },
+    "calls": {
+        "voice": "Hlasový hovor",
+        "video": "Videohovor",
+        "incomingVoice": "Příchozí hlasový hovor",
+        "incomingVideo": "Příchozí videohovor",
+        "calling": "Volání…",
+        "notE2ee": "Bez koncového šifrování",
+        "accept": "Přijmout",
+        "decline": "Odmítnout",
+        "hangUp": "Zavěsit",
+        "mute": "Ztlumit mikrofon",
+        "unmute": "Zapnout mikrofon",
+        "cameraOn": "Zapnout kameru",
+        "cameraOff": "Vypnout kameru",
+        "declined": "{{name}} odmítá hovor",
+        "busy": "{{name}} má jiný hovor",
+        "noAnswer": "{{name}} neodpovídá",
+        "missed": "Zmeškaný hovor: {{name}}",
+        "unavailable": "{{name}} nyní nemůže přijímat hovory",
+        "failed": "Hovor se nezdařil",
+        "micError": "Nepodařilo se získat přístup k mikrofonu"
     }
 }

@@ -2336,5 +2336,27 @@
         "document": "Doiciméad",
         "archive": "Cartlann",
         "file": "Comhad"
+    },
+    "calls": {
+        "voice": "Glao gutha",
+        "video": "Físghlao",
+        "incomingVoice": "Glao gutha isteach",
+        "incomingVideo": "Físghlao isteach",
+        "calling": "Ag glaoch…",
+        "notE2ee": "Gan criptiú ó cheann ceann",
+        "accept": "Freagair",
+        "decline": "Diúltaigh",
+        "hangUp": "Críochnaigh an glao",
+        "mute": "Múch an micreafón",
+        "unmute": "Cas air an micreafón",
+        "cameraOn": "Cas air an ceamara",
+        "cameraOff": "Múch an ceamara",
+        "declined": "Dhiúltaigh {{name}} don ghlao",
+        "busy": "Tá {{name}} ar ghlao eile",
+        "noAnswer": "Níor fhreagair {{name}}",
+        "missed": "Glao caillte ó {{name}}",
+        "unavailable": "Ní féidir le {{name}} glaonna a ghlacadh faoi láthair",
+        "failed": "Theip ar an nglao",
+        "micError": "Níorbh fhéidir rochtain a fháil ar an micreafón"
     }
 }

@@ -2328,5 +2328,27 @@
         "document": "Skjal",
         "archive": "Safnskrá",
         "file": "Skrá"
+    },
+    "calls": {
+        "voice": "Símtal",
+        "video": "Myndsímtal",
+        "incomingVoice": "Innhringing",
+        "incomingVideo": "Myndsímtal berst",
+        "calling": "Hringir…",
+        "notE2ee": "Ekki dulkóðað enda á milli",
+        "accept": "Svara",
+        "decline": "Hafna",
+        "hangUp": "Leggja á",
+        "mute": "Slökkva á hljóðnema",
+        "unmute": "Kveikja á hljóðnema",
+        "cameraOn": "Kveikja á myndavél",
+        "cameraOff": "Slökkva á myndavél",
+        "declined": "{{name}} hafnaði símtalinu",
+        "busy": "{{name}} er í öðru símtali",
+        "noAnswer": "{{name}} svaraði ekki",
+        "missed": "Ósvarað símtal frá {{name}}",
+        "unavailable": "{{name}} getur ekki tekið við símtölum núna",
+        "failed": "Símtalið mistókst",
+        "micError": "Gat ekki nálgast hljóðnemann"
     }
 }

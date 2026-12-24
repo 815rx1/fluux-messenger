@@ -2333,5 +2333,27 @@
         "document": "Dokuments",
         "archive": "Arhīvs",
         "file": "Fails"
+    },
+    "calls": {
+        "voice": "Balss zvans",
+        "video": "Videozvans",
+        "incomingVoice": "Ienākošs balss zvans",
+        "incomingVideo": "Ienākošs videozvans",
+        "calling": "Zvana…",
+        "notE2ee": "Bez pilnīgas šifrēšanas",
+        "accept": "Atbildēt",
+        "decline": "Noraidīt",
+        "hangUp": "Beigt zvanu",
+        "mute": "Izslēgt mikrofonu",
+        "unmute": "Ieslēgt mikrofonu",
+        "cameraOn": "Ieslēgt kameru",
+        "cameraOff": "Izslēgt kameru",
+        "declined": "{{name}} noraidīja zvanu",
+        "busy": "{{name}} ir citā zvanā",
+        "noAnswer": "{{name}} neatbildēja",
+        "missed": "Neatbildēts zvans: {{name}}",
+        "unavailable": "{{name}} pašlaik nevar pieņemt zvanus",
+        "failed": "Zvans neizdevās",
+        "micError": "Nevarēja piekļūt mikrofonam"
     }
 }

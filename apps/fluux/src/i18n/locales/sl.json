@@ -2338,5 +2338,27 @@
         "document": "Dokument",
         "archive": "Arhiv",
         "file": "Datoteka"
+    },
+    "calls": {
+        "voice": "Glasovni klic",
+        "video": "Videoklic",
+        "incomingVoice": "Dohodni glasovni klic",
+        "incomingVideo": "Dohodni videoklic",
+        "calling": "Klicanje…",
+        "notE2ee": "Ni šifrirano od konca do konca",
+        "accept": "Sprejmi",
+        "decline": "Zavrni",
+        "hangUp": "Prekini klic",
+        "mute": "Utišaj mikrofon",
+        "unmute": "Vklopi mikrofon",
+        "cameraOn": "Vklopi kamero",
+        "cameraOff": "Izklopi kamero",
+        "declined": "{{name}} zavrača klic",
+        "busy": "{{name}} je v drugem klicu",
+        "noAnswer": "{{name}} se ne oglaša",
+        "missed": "Zgrešen klic: {{name}}",
+        "unavailable": "{{name}} trenutno ne more sprejemati klicev",
+        "failed": "Klic ni uspel",
+        "micError": "Ni mogoče dostopati do mikrofona"
     }
 }

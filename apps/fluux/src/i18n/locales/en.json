@@ -2328,5 +2328,27 @@
         "document": "Document",
         "archive": "Archive",
         "file": "File"
+    },
+    "calls": {
+        "voice": "Voice call",
+        "video": "Video call",
+        "incomingVoice": "Incoming voice call",
+        "incomingVideo": "Incoming video call",
+        "calling": "Calling…",
+        "notE2ee": "Not end-to-end encrypted",
+        "accept": "Accept",
+        "decline": "Decline",
+        "hangUp": "Hang up",
+        "mute": "Mute microphone",
+        "unmute": "Unmute microphone",
+        "cameraOn": "Turn camera on",
+        "cameraOff": "Turn camera off",
+        "declined": "{{name}} declined the call",
+        "busy": "{{name}} is on another call",
+        "noAnswer": "{{name}} did not answer",
+        "missed": "Missed call from {{name}}",
+        "unavailable": "{{name}} cannot take calls right now",
+        "failed": "The call failed",
+        "micError": "Could not access the microphone"
     }
 }

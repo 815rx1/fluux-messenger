@@ -2328,5 +2328,27 @@
         "document": "문서",
         "archive": "아카이브 파일",
         "file": "파일"
+    },
+    "calls": {
+        "voice": "음성 통화",
+        "video": "영상 통화",
+        "incomingVoice": "수신 음성 통화",
+        "incomingVideo": "수신 영상 통화",
+        "calling": "전화 거는 중…",
+        "notE2ee": "종단 간 암호화되지 않음",
+        "accept": "받기",
+        "decline": "거절",
+        "hangUp": "끊기",
+        "mute": "마이크 음소거",
+        "unmute": "마이크 음소거 해제",
+        "cameraOn": "카메라 켜기",
+        "cameraOff": "카메라 끄기",
+        "declined": "{{name}} 님이 통화를 거절했습니다",
+        "busy": "{{name}} 님이 다른 통화 중입니다",
+        "noAnswer": "{{name}} 님이 전화를 받지 않았습니다",
+        "missed": "{{name}} 님의 부재중 전화",
+        "unavailable": "{{name}} 님은 지금 전화를 받을 수 없습니다",
+        "failed": "통화에 실패했습니다",
+        "micError": "마이크에 액세스할 수 없습니다"
     }
 }

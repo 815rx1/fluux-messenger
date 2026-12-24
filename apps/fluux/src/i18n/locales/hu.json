@@ -2328,5 +2328,27 @@
         "document": "Dokumentum",
         "archive": "Archívum",
         "file": "Fájl"
+    },
+    "calls": {
+        "voice": "Hanghívás",
+        "video": "Videohívás",
+        "incomingVoice": "Bejövő hanghívás",
+        "incomingVideo": "Bejövő videohívás",
+        "calling": "Hívás…",
+        "notE2ee": "Nincs végpontok közötti titkosítás",
+        "accept": "Fogadás",
+        "decline": "Elutasítás",
+        "hangUp": "Hívás befejezése",
+        "mute": "Mikrofon némítása",
+        "unmute": "Némítás feloldása",
+        "cameraOn": "Kamera bekapcsolása",
+        "cameraOff": "Kamera kikapcsolása",
+        "declined": "{{name}} elutasította a hívást",
+        "busy": "{{name}} másik hívásban van",
+        "noAnswer": "{{name}} nem válaszolt",
+        "missed": "Nem fogadott hívás: {{name}}",
+        "unavailable": "{{name}} most nem tud hívást fogadni",
+        "failed": "A hívás sikertelen",
+        "micError": "Nem sikerült hozzáférni a mikrofonhoz"
     }
 }

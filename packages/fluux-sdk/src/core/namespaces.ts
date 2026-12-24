@@ -186,6 +186,10 @@ export const NS_POLL = 'urn:fluux:poll:0'
 // Custom: Fluux forward quote. Names the XEP-0428 fallback for the quote and link a forward adds
 export const NS_FORWARD_QUOTE = 'urn:fluux:forward-quote:0'
 
+// Fluux private: one-to-one call signaling and join credentials (internal LiveKit pilot)
+export const NS_CALLS = 'urn:xmpp:fluux:calls:0'
+export const NS_CALL_CREDENTIALS = 'urn:xmpp:fluux:call-credentials:0'
+
 // XEP-0050: Ad-Hoc Commands
 export const NS_COMMANDS = 'http://jabber.org/protocol/commands'
 

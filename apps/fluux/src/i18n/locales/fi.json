@@ -2328,5 +2328,27 @@
         "document": "Asiakirja",
         "archive": "Arkistotiedosto",
         "file": "Tiedosto"
+    },
+    "calls": {
+        "voice": "Äänipuhelu",
+        "video": "Videopuhelu",
+        "incomingVoice": "Saapuva äänipuhelu",
+        "incomingVideo": "Saapuva videopuhelu",
+        "calling": "Soitetaan…",
+        "notE2ee": "Ei päästä päähän -salausta",
+        "accept": "Vastaa",
+        "decline": "Hylkää",
+        "hangUp": "Lopeta puhelu",
+        "mute": "Mykistä mikrofoni",
+        "unmute": "Poista mykistys",
+        "cameraOn": "Ota kamera käyttöön",
+        "cameraOff": "Poista kamera käytöstä",
+        "declined": "{{name}} hylkäsi puhelun",
+        "busy": "{{name}} on toisessa puhelussa",
+        "noAnswer": "{{name}} ei vastannut",
+        "missed": "Vastaamaton puhelu: {{name}}",
+        "unavailable": "{{name}} ei voi nyt vastaanottaa puheluita",
+        "failed": "Puhelu epäonnistui",
+        "micError": "Mikrofonia ei voitu käyttää"
     }
 }

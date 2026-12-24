@@ -2334,5 +2334,27 @@
         "document": "Document",
         "archive": "Arhivă",
         "file": "Fișier"
+    },
+    "calls": {
+        "voice": "Apel vocal",
+        "video": "Apel video",
+        "incomingVoice": "Apel vocal primit",
+        "incomingVideo": "Apel video primit",
+        "calling": "Se apelează…",
+        "notE2ee": "Fără criptare end-to-end",
+        "accept": "Acceptă",
+        "decline": "Respinge",
+        "hangUp": "Închide apelul",
+        "mute": "Dezactivează microfonul",
+        "unmute": "Activează microfonul",
+        "cameraOn": "Pornește camera",
+        "cameraOff": "Oprește camera",
+        "declined": "{{name}} a respins apelul",
+        "busy": "{{name}} este în alt apel",
+        "noAnswer": "{{name}} nu a răspuns",
+        "missed": "Apel pierdut de la {{name}}",
+        "unavailable": "{{name}} nu poate primi apeluri acum",
+        "failed": "Apelul a eșuat",
+        "micError": "Nu s-a putut accesa microfonul"
     }
 }

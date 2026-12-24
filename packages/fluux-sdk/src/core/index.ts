@@ -99,6 +99,9 @@ export {
 } from './modules/AesgcmUri'
 export type { AesgcmUriParts } from './modules/AesgcmUri'
 
+// One-to-one call state (internal LiveKit pilot).
+export type { Call, CallCredentials, CallEndReason, CallMedia, CallPhase, CallSnapshot } from './modules/Calls'
+
 export { isSpamModerated } from '../utils/moderation'
 
 export { ConnectionError, classifyConnectionError } from './modules/transportErrors'
